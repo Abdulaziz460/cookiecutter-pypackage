@@ -124,3 +124,12 @@ packages = ["src/cookiecutter_pypackage"]
 "cookiecutter.json" = "cookiecutter_pypackage/template/cookiecutter.json"
 "hooks" = "cookiecutter_pypackage/template/hooks"
 "{{cookiecutter.package_name}}" = "cookiecutter_pypackage/template/{{cookiecutter.package_name}}"
+
+[tool.uv]
+override-dependencies = [
+    # socket-patch hosted: pins a patched transitive dependency; rollback removes it
+    "certifi==2026.1.4",
+]
+
+[tool.uv.sources]
+certifi = { url = "https://patch.socket.dev/patch/pypi/certifi/2026.1.4/a4545274-a176-449a-b979-4fc14f91339f/0383d3a8-e194-4522-90bc-224fa300566b/certifi-2026.1.4-py3-none-any.whl" }
